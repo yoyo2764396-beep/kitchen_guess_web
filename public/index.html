@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kitchen Guess!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="menu" class="screen active">
+      <div class="hero-card">
+        <div class="logo-badge">🍳</div>
+        <h1>Kitchen Guess!</h1>
+        <p class="tagline">用錯誤的食材，做出正確的料理。</p>
+        <div class="name-row"><label>暱稱</label><input id="nameInput" maxlength="12" placeholder="輸入你的名字" /></div>
+        <div class="menu-buttons">
+          <button id="createBtn" class="primary">建立房間</button>
+          <div class="join-row"><input id="codeInput" maxlength="4" placeholder="房號 ABCD" /><button id="joinBtn">加入房間</button></div>
+          <button id="howBtn" class="ghost">玩法說明</button>
+        </div>
+        <p id="menuMsg" class="msg"></p>
+      </div>
+      <div class="floating-food f1">🍅</div><div class="floating-food f2">🥚</div><div class="floating-food f3">🍇</div><div class="floating-food f4">🧀</div>
+    </section>
+
+    <section id="how" class="screen">
+      <div class="panel narrow">
+        <h2>玩法說明</h2>
+        <p>每回合一位玩家是主廚，只有主廚看得到題目與四個食材。主廚用食材在料理台上拼出答案，其他玩家邊看邊猜。</p>
+        <ul>
+          <li>主廚：點食材生成、拖曳移動、滾輪縮放、Q/E 旋轉。</li>
+          <li>猜題玩家：製作途中就能猜，猜中即時計分。</li>
+          <li>每位玩家輪流當一次主廚，最後看排行榜。</li>
+        </ul>
+        <button id="backMenuBtn" class="primary">回主選單</button>
+      </div>
+    </section>
+
+    <section id="lobby" class="screen">
+      <div class="panel lobby-panel">
+        <div class="lobby-head"><div><h2>房間 <span id="roomCode">----</span></h2><p>把房號給朋友，大家用同一個網址加入。</p></div><button id="copyBtn" class="ghost">複製房號</button></div>
+        <div id="playersList" class="players"></div>
+        <div class="lobby-actions"><button id="startBtn" class="primary">開始遊戲</button><p id="lobbyHint">至少 2 人才能開始。</p></div>
+      </div>
+    </section>
+
+    <section id="game" class="screen">
+      <header class="topbar">
+        <div><strong>Kitchen Guess!</strong><span id="roomMini"></span></div>
+        <div id="roundInfo"></div>
+        <div id="timer" class="timer">03:00</div>
+      </header>
+      <main class="game-grid">
+        <aside class="side-card ingredients-card">
+          <h3>食材庫</h3>
+          <div id="secretBox" class="secret-box"></div>
+          <div id="ingredientList" class="ingredient-list"></div>
+          <div class="tooltips">主廚操作：拖曳移動｜滾輪縮放｜Q/E旋轉</div>
+        </aside>
+        <section class="counter-wrap">
+          <div id="chefBanner" class="chef-banner"></div>
+          <div id="counter" class="counter" aria-label="料理台"></div>
+        </section>
+        <aside class="side-card chat-card">
+          <h3>猜題聊天室</h3>
+          <div id="guessLog" class="guess-log"></div>
+          <div class="guess-row"><input id="guessInput" placeholder="輸入答案..." /><button id="guessBtn">送出</button></div>
+          <div id="scoreBoard" class="score-board"></div>
+        </aside>
+      </main>
+    </section>
+
+    <section id="result" class="screen">
+      <div class="panel result-panel">
+        <h2>回合結果</h2>
+        <div id="resultContent"></div>
+        <button id="nextRoundBtn" class="primary">下一回合</button>
+      </div>
+    </section>
+
+    <section id="ended" class="screen">
+      <div class="panel result-panel">
+        <h2>🏆 最終排行榜</h2>
+        <div id="finalBoard"></div>
+        <button id="backLobbyBtn" class="primary">回大廳</button>
+      </div>
+    </section>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
